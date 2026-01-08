@@ -74,7 +74,7 @@ function Index() {
 							How you've planned to spend your income
 						</Card.Description>
 					</Card.Header>
-					<Card.Content className="flex items-center justify-center">
+					<Card.Content className="flex items-center text-center justify-center">
 						Set up your budget to see allocation chart
 					</Card.Content>
 				</Card>
@@ -86,7 +86,7 @@ function Index() {
 							Where your money has actually gone
 						</Card.Description>
 					</Card.Header>
-					<Card.Content className="flex items-center justify-center">
+					<Card.Content className="flex items-center text-center justify-center">
 						Add expenses to see spending charts
 					</Card.Content>
 				</Card>
@@ -99,7 +99,7 @@ function Index() {
 						Compare your planned budget with actual spending by category
 					</Card.Description>
 				</Card.Header>
-				<Card.Content className="flex items-center justify-center">
+				<Card.Content className="flex items-center text-center justify-center">
 					Set up your budget and add expenses to see comparison
 				</Card.Content>
 			</Card>
