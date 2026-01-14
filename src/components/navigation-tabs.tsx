@@ -30,7 +30,6 @@ export const NavigationTabs = () => {
 
 	return (
 		<Tabs
-			className="w-full"
 			selectedKey={location.pathname}
 			onSelectionChange={handleSelectionChange}
 		>

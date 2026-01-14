@@ -30,7 +30,7 @@ function Income() {
 					</Card.Header>
 					<Card.Content className="pt-6">
 						<div className="flex flex-col gap-1">
-							<TextField className="w-full" defaultValue="0" name="amount">
+							<TextField defaultValue="0" name="amount">
 								<Label>Monthly Salary</Label>
 								<InputGroup>
 									<InputGroup.Prefix>

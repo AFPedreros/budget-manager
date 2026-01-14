@@ -1,6 +1,8 @@
 import { DollarLinear } from "@/components/icons/dollar-linear";
 import {
 	Card,
+	DateField,
+	DateInputGroup,
 	Input,
 	InputGroup,
 	Label,
@@ -62,13 +64,13 @@ function Expenses() {
 							</Select.Popover>
 						</Select>
 
-						<TextField className="w-full" defaultValue="0" name="amount">
+						<TextField defaultValue="0" name="amount">
 							<Label>Amount</Label>
 							<InputGroup>
 								<InputGroup.Prefix>
 									<DollarLinear />
 								</InputGroup.Prefix>
-								<InputGroup.Input className="w-full" type="number" />
+								<InputGroup.Input type="number" />
 								<InputGroup.Suffix>COP</InputGroup.Suffix>
 							</InputGroup>
 						</TextField>
@@ -82,6 +84,15 @@ function Expenses() {
 								type="text"
 							/>
 						</div>
+
+						<DateField name="date">
+							<Label>Date</Label>
+							<DateInputGroup>
+								<DateInputGroup.Input>
+									{(segment) => <DateInputGroup.Segment segment={segment} />}
+								</DateInputGroup.Input>
+							</DateInputGroup>
+						</DateField>
 					</Card.Content>
 				</Card>
 

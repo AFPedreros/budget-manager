@@ -48,19 +48,7 @@ function Budget() {
 								</Card.Description>
 							</Card.Header>
 							<Card.Content className="pt-6">
-								{/* <div className="flex flex-col gap-1">
-									<Label htmlFor={`budget-${category.id}`}>
-										Monthly Budget
-									</Label>
-									<Input
-										aria-describedby={`budget-${category.id}-description`}
-										id={`budget-${category.id}`}
-										placeholder="0.00"
-										type="number"
-									/>
-								</div> */}
 								<TextField
-									className="w-full"
 									defaultValue="0"
 									name="amount"
 									aria-describedby={`budget-${category.id}-description`}
