@@ -1,6 +1,7 @@
-import { Card, Input, Label, Slider } from "@heroui/react";
+import { Card, InputGroup, Label, Slider, TextField } from "@heroui/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { BUDGET_CATEGORIES } from "@/config/budget-categories";
+import { DollarLinear } from "@/components/icons/dollar-linear";
 
 export const Route = createFileRoute("/budget")({
 	component: Budget,
@@ -47,7 +48,7 @@ function Budget() {
 								</Card.Description>
 							</Card.Header>
 							<Card.Content className="pt-6">
-								<div className="flex flex-col gap-1">
+								{/* <div className="flex flex-col gap-1">
 									<Label htmlFor={`budget-${category.id}`}>
 										Monthly Budget
 									</Label>
@@ -57,7 +58,25 @@ function Budget() {
 										placeholder="0.00"
 										type="number"
 									/>
-								</div>
+								</div> */}
+								<TextField
+									className="w-full"
+									defaultValue="0"
+									name="amount"
+									aria-describedby={`budget-${category.id}-description`}
+									id={`budget-${category.id}`}
+								>
+									<Label htmlFor={`budget-${category.id}`}>
+										Monthly Budget
+									</Label>
+									<InputGroup>
+										<InputGroup.Prefix>
+											<DollarLinear />
+										</InputGroup.Prefix>
+										<InputGroup.Input className="w-full " type="number" />
+										<InputGroup.Suffix>COP</InputGroup.Suffix>
+									</InputGroup>
+								</TextField>
 							</Card.Content>
 						</Card>
 					);

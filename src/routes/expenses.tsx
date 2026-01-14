@@ -62,13 +62,13 @@ function Expenses() {
 							</Select.Popover>
 						</Select>
 
-						<TextField className="w-full " defaultValue="0" name="amount">
+						<TextField className="w-full" defaultValue="0" name="amount">
 							<Label>Amount</Label>
 							<InputGroup>
 								<InputGroup.Prefix>
 									<DollarLinear />
 								</InputGroup.Prefix>
-								<InputGroup.Input className="w-full " type="number" />
+								<InputGroup.Input className="w-full" type="number" />
 								<InputGroup.Suffix>COP</InputGroup.Suffix>
 							</InputGroup>
 						</TextField>

@@ -1,6 +1,14 @@
+import { DollarLinear } from "@/components/icons/dollar-linear";
 import { Save } from "@/components/icons/save";
 import { User } from "@/components/icons/user";
-import { Button, Card, Description, Input, Label } from "@heroui/react";
+import {
+	Button,
+	Card,
+	Description,
+	InputGroup,
+	Label,
+	TextField,
+} from "@heroui/react";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/income")({
@@ -22,13 +30,16 @@ function Income() {
 					</Card.Header>
 					<Card.Content className="pt-6">
 						<div className="flex flex-col gap-1">
-							<Label htmlFor="salary-person-1">Monthly Salary</Label>
-							<Input
-								aria-describedby="salary-person-1-description"
-								id="salary-person-1"
-								placeholder="0.00"
-								type="number	"
-							/>
+							<TextField className="w-full" defaultValue="0" name="amount">
+								<Label>Monthly Salary</Label>
+								<InputGroup>
+									<InputGroup.Prefix>
+										<DollarLinear />
+									</InputGroup.Prefix>
+									<InputGroup.Input className="w-full " type="number" />
+									<InputGroup.Suffix>COP</InputGroup.Suffix>
+								</InputGroup>
+							</TextField>
 							<Description id="salary-person-1-description">
 								Enter montly salary or income
 							</Description>
@@ -47,13 +58,16 @@ function Income() {
 					</Card.Header>
 					<Card.Content className="pt-6">
 						<div className="flex flex-col gap-1">
-							<Label htmlFor="salary-person-2">Monthly Salary</Label>
-							<Input
-								aria-describedby="salary-person-2-description"
-								id="salary-person-2"
-								placeholder="0.00"
-								type="number	"
-							/>
+							<TextField className="w-full " defaultValue="0" name="amount">
+								<Label>Monthly Salary</Label>
+								<InputGroup>
+									<InputGroup.Prefix>
+										<DollarLinear />
+									</InputGroup.Prefix>
+									<InputGroup.Input className="w-full " type="number" />
+									<InputGroup.Suffix>COP</InputGroup.Suffix>
+								</InputGroup>
+							</TextField>
 							<Description id="salary-person-2-description">
 								Enter montly salary or income
 							</Description>
