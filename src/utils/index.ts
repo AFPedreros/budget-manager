@@ -1,6 +1,6 @@
 import { INCOME_STORAGE_KEY, PERSONS_COUNT } from "@/config/income";
 import { BUDGET_STORAGE_KEY } from "@/config/budget";
-import { BUDGET_CATEGORIES } from "@/config/budget-categories";
+import { BUDGET_CATEGORIES } from "@/config/budget";
 
 export function formatTabLabel(href: string) {
 	if (href === "/") return "Dashboard";
