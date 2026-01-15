@@ -1,10 +1,9 @@
 import { useState, useCallback } from "react";
-import { Save } from "@/components/icons/save";
 import { PersonIncomeCard } from "@/components/person-income-card";
+import { TotalIncomeCard } from "@/components/total-income-card";
 import { PERSONS_COUNT } from "@/config/income";
-import { Button, Card } from "@heroui/react";
 import { createFileRoute } from "@tanstack/react-router";
-import { formatCurrency, getInitialIncomes } from "@/utils";
+import { getInitialIncomes } from "@/utils";
 
 export const Route = createFileRoute("/income")({
 	component: Income,
@@ -38,24 +37,7 @@ function Income() {
 				))}
 			</div>
 
-			<Card className="bg-accent/10 flex justify-between flex-row">
-				<div>
-					<Card.Header>
-						<Card.Title>Combined Monthly Income</Card.Title>
-						<Card.Description className="sr-only">
-							Total monthly income from all sources
-						</Card.Description>
-					</Card.Header>
-					<Card.Content>{formatCurrency(totalIncome)} COP</Card.Content>
-				</div>
-
-				<Card.Footer className="text-sm text-muted">
-					<Button>
-						<Save />
-						Save Income
-					</Button>
-				</Card.Footer>
-			</Card>
+			<TotalIncomeCard totalIncome={totalIncome} />
 		</main>
 	);
 }
