@@ -3,12 +3,9 @@ import { Cart } from "@/components/icons/cart";
 import { GasStation } from "@/components/icons/gas-station";
 import { Lightbulb } from "@/components/icons/lightbulb";
 import { Safe } from "@/components/icons/safe";
+import type { BudgetCategory } from "@/types";
 
-export type BudgetCategory = {
-	id: string;
-	name: string;
-	icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-};
+export const BUDGET_STORAGE_KEY = "budget-manager-budget";
 
 export const BUDGET_CATEGORIES: BudgetCategory[] = [
 	{

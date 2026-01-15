@@ -1,74 +1,51 @@
-import { Card, InputGroup, Label, Slider, TextField } from "@heroui/react";
+import { useState, useCallback } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { BUDGET_CATEGORIES } from "@/config/budget-categories";
-import { DollarLinear } from "@/components/icons/dollar-linear";
+import { BUDGET_CATEGORIES } from "@/config/budget";
+import { BudgetAllocationCard } from "@/components/budget-allocation-card";
+import { BudgetCategoryCard } from "@/components/budget-category-card";
+import { getTotalIncome, getInitialBudgets } from "@/utils";
 
 export const Route = createFileRoute("/budget")({
 	component: Budget,
 });
 
 function Budget() {
+	const [budgets, setBudgets] =
+		useState<Record<string, number>>(getInitialBudgets);
+	const totalIncome = getTotalIncome();
+
+	const handleBudgetChange = useCallback(
+		(categoryId: string, amount: number) => {
+			setBudgets((prev) => ({
+				...prev,
+				[categoryId]: amount,
+			}));
+		},
+		[]
+	);
+
+	const totalAllocated = Object.values(budgets).reduce(
+		(sum, amount) => sum + amount,
+		0
+	);
+
 	return (
 		<main className="flex-1 flex flex-col gap-6 w-full">
-			<Card>
-				<Card.Header>
-					<Card.Title>Budget Allocation</Card.Title>
-					<Card.Description>
-						Allocate your monthly income of 0 across categories
-					</Card.Description>
-				</Card.Header>
-				<Card.Content>
-					<Slider
-						formatOptions={{ style: "currency", currency: "COP" }}
-						className="w-full pt-6"
-						value={3000000}
-						maxValue={14000000}
-					>
-						<Label>Total Allocated</Label>
-						<Slider.Output>$3000000 / $14000000</Slider.Output>
-						<Slider.Track>
-							<Slider.Fill />
-						</Slider.Track>
-					</Slider>
-				</Card.Content>
-			</Card>
+			<BudgetAllocationCard
+				totalAllocated={totalAllocated}
+				totalIncome={totalIncome}
+			/>
 
 			<div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-				{BUDGET_CATEGORIES.map((category) => {
-					const Icon = category.icon;
-					return (
-						<Card className="gap-0" key={category.id}>
-							<Card.Header>
-								<Card.Title className="flex flex-row gap-2">
-									<Icon />
-									{category.name}
-								</Card.Title>
-								<Card.Description className="sr-only">
-									Monthly budget allocation for {category.name.toLowerCase()}
-								</Card.Description>
-							</Card.Header>
-							<Card.Content className="pt-6">
-								<TextField
-									defaultValue="0"
-									name="amount"
-									aria-describedby={`budget-${category.id}-description`}
-									id={`budget-${category.id}`}
-								>
-									<Label htmlFor={`budget-${category.id}`}>
-										Monthly Budget
-									</Label>
-									<InputGroup>
-										<InputGroup.Prefix>
-											<DollarLinear />
-										</InputGroup.Prefix>
-										<InputGroup.Input className="w-full " type="number" />
-										<InputGroup.Suffix>COP</InputGroup.Suffix>
-									</InputGroup>
-								</TextField>
-							</Card.Content>
-						</Card>
-					);
-				})}
+				{BUDGET_CATEGORIES.map((category) => (
+					<BudgetCategoryCard
+						key={category.id}
+						category={category}
+						totalIncome={totalIncome}
+						totalAllocated={totalAllocated}
+						onBudgetChange={handleBudgetChange}
+					/>
+				))}
 			</div>
 		</main>
 	);
