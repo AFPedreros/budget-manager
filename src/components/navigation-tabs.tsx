@@ -5,7 +5,7 @@ import { formatTabLabel } from "@/utils";
 import React from "react";
 import { CourseUp } from "./icons/course-up";
 import { Dollar } from "./icons/dollar";
-import { Lightbulb } from "./icons/lightbulb";
+// import { Lightbulb } from "./icons/lightbulb";
 import { PieChart } from "./icons/pie-chart";
 import { Wallet } from "./icons/wallet";
 
@@ -17,7 +17,7 @@ const routeIcons: Record<
 	income: Dollar,
 	budget: Wallet,
 	expenses: CourseUp,
-	insights: Lightbulb,
+	// insights: Lightbulb,
 };
 
 export const NavigationTabs = () => {

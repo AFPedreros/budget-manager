@@ -4,11 +4,11 @@ import { GasStation } from "@/components/icons/gas-station";
 import { Lightbulb } from "@/components/icons/lightbulb";
 import { Safe } from "@/components/icons/safe";
 
-export interface BudgetCategory {
+export type BudgetCategory = {
 	id: string;
 	name: string;
 	icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-}
+};
 
 export const BUDGET_CATEGORIES: BudgetCategory[] = [
 	{

@@ -11,7 +11,7 @@ export const paths = {
 	expenses: {
 		getHref: () => "/expenses",
 	},
-	insights: {
-		getHref: () => "/insights",
-	},
+	// insights: {
+	// 	getHref: () => "/insights",
+	// },
 } as const;
