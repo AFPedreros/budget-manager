@@ -1,4 +1,5 @@
 import { DollarLinear } from "@/components/icons/dollar-linear";
+import { CategoryStatusCard } from "@/components/category-status-card";
 import {
 	Card,
 	DateField,
@@ -96,15 +97,7 @@ function Expenses() {
 					</Card.Content>
 				</Card>
 
-				<Card className="gap-0">
-					<Card.Header>
-						<Card.Title className="flex flex-row gap-2">
-							Category Status
-						</Card.Title>
-						<Card.Description>Budget vs. actual spending</Card.Description>
-					</Card.Header>
-					<Card.Content className="pt-6 space-y-4"></Card.Content>
-				</Card>
+				<CategoryStatusCard />
 			</div>
 
 			<Card className="h-105 lg:col-span-2">
