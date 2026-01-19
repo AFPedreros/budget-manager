@@ -27,7 +27,7 @@ export function BudgetCategoryCard({
 
 	const [storedBudget, setStoredBudget] = useLocalStorage<CategoryBudget>(
 		storageKey,
-		{ amount: 0 }
+		{ amount: 0 },
 	);
 
 	const form = useForm({
@@ -46,7 +46,6 @@ export function BudgetCategoryCard({
 		onBudgetChange?.(category.id, currentAmount);
 	};
 
-	// Calculate remaining budget (excluding current category's allocation)
 	const currentCategoryBudget = storedBudget.amount;
 	const otherAllocations = totalAllocated - currentCategoryBudget;
 	const remainingBudget = totalIncome - otherAllocations;
@@ -76,7 +75,7 @@ export function BudgetCategoryCard({
 							onChange: ({ value }) => {
 								if (value > remainingBudget) {
 									return `Exceeds available budget. Max: ${remainingBudget.toLocaleString(
-										"es-CO"
+										"es-CO",
 									)} COP`;
 								}
 								if (value < 0) {

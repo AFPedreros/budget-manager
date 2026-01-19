@@ -1,6 +1,8 @@
 import { INCOME_STORAGE_KEY, PERSONS_COUNT } from "@/config/income";
 import { BUDGET_STORAGE_KEY } from "@/config/budget";
 import { BUDGET_CATEGORIES } from "@/config/budget";
+import { EXPENSES_STORAGE_KEY } from "@/config/expenses";
+import type { Expense } from "@/types";
 
 export function formatTabLabel(href: string) {
 	if (href === "/") return "Dashboard";
@@ -53,4 +55,35 @@ export function formatCurrency(value: number) {
 		minimumFractionDigits: 2,
 		maximumFractionDigits: 2,
 	}).format(value);
+}
+
+export function getExpenses(): Expense[] {
+	const stored = localStorage.getItem(EXPENSES_STORAGE_KEY);
+	if (stored) {
+		try {
+			return JSON.parse(stored);
+		} catch {
+			return [];
+		}
+	}
+	return [];
+}
+
+export function saveExpenses(expenses: Expense[]): void {
+	localStorage.setItem(EXPENSES_STORAGE_KEY, JSON.stringify(expenses));
+}
+
+export function getExpensesByCategory(): Record<string, number> {
+	const expenses = getExpenses();
+	const expensesByCategory: Record<string, number> = {};
+
+	for (const expense of expenses) {
+		if (expensesByCategory[expense.categoryId]) {
+			expensesByCategory[expense.categoryId] += expense.amount;
+		} else {
+			expensesByCategory[expense.categoryId] = expense.amount;
+		}
+	}
+
+	return expensesByCategory;
 }

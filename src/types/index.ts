@@ -9,3 +9,11 @@ export type BudgetCategory = {
 	name: string;
 	icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
 };
+
+export type Expense = {
+	id: string;
+	categoryId: string;
+	amount: number;
+	description: string;
+	date: string;
+};
