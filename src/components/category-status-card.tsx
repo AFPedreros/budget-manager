@@ -10,7 +10,7 @@ export function CategoryStatusCard({ expenses = {} }: CategoryStatusCardProps) {
 	const budgets = getInitialBudgets();
 
 	return (
-		<Card className="gap-0">
+		<Card className="gap-0 border border-muted/25">
 			<Card.Header>
 				<Card.Title className="flex flex-row gap-2">Category Status</Card.Title>
 				<Card.Description>Budget vs. actual spending</Card.Description>

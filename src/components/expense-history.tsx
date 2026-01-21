@@ -1,4 +1,4 @@
-import { Card } from "@heroui/react";
+import { Card, cn } from "@heroui/react";
 import { ExpenseItem } from "./expense-item";
 import type { Expense } from "@/types";
 
@@ -16,7 +16,11 @@ export function ExpenseHistory({
 	);
 
 	return (
-		<Card className="h-105 lg:col-span-2">
+		<Card
+			className={cn("lg:col-span-2 bg-accent-soft h-fit", {
+				"h-105 ": expenses.length === 0,
+			})}
+		>
 			<Card.Header>
 				<Card.Title>Transaction History</Card.Title>
 				<Card.Description>

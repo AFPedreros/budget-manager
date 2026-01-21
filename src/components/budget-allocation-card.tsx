@@ -13,7 +13,7 @@ export function BudgetAllocationCard({
 	const isOverBudget = totalAllocated > totalIncome;
 
 	return (
-		<Card className="border border-muted">
+		<Card className="bg-accent-soft">
 			<Card.Header>
 				<Card.Title>Budget Allocation</Card.Title>
 				<Card.Description>
@@ -27,7 +27,6 @@ export function BudgetAllocationCard({
 					className="w-full pt-6"
 					value={Math.min(totalAllocated, totalIncome)}
 					maxValue={totalIncome || 1}
-					isDisabled
 				>
 					<Label>Total Allocated</Label>
 					<Slider.Output className={isOverBudget ? "text-danger" : undefined}>

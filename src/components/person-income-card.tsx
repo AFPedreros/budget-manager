@@ -18,7 +18,7 @@ export function PersonIncomeCard({
 
 	const [storedIncome, setStoredIncome] = useLocalStorage<{ salary: number }>(
 		storageKey,
-		{ salary: 0 }
+		{ salary: 0 },
 	);
 
 	const form = useForm({
@@ -38,7 +38,7 @@ export function PersonIncomeCard({
 	};
 
 	return (
-		<Card className="gap-0">
+		<Card className="gap-0 border border-muted/25">
 			<Card.Header>
 				<Card.Title className="flex flex-row gap-2">
 					<User className="text-accent" /> Person {personIndex + 1}

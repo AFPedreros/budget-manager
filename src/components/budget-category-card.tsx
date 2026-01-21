@@ -52,7 +52,7 @@ export function BudgetCategoryCard({
 	const remainingBudget = totalIncome - otherAllocations;
 
 	return (
-		<Card className="gap-0 border border-muted">
+		<Card className="gap-0 border border-muted/25">
 			<Card.Header>
 				<Card.Title className="flex flex-row gap-2">
 					<Icon />

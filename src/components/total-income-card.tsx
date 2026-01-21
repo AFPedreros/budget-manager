@@ -9,7 +9,7 @@ type TotalIncomeCardProps = {
 
 export function TotalIncomeCard({ totalIncome, onSave }: TotalIncomeCardProps) {
 	return (
-		<Card className="bg-accent/10 flex justify-between flex-row">
+		<Card className="bg-accent-soft flex justify-between flex-row">
 			<div>
 				<Card.Header>
 					<Card.Title>Combined Monthly Income</Card.Title>

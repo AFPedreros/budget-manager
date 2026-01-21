@@ -34,7 +34,10 @@ export const NavigationTabs = () => {
 			onSelectionChange={handleSelectionChange}
 		>
 			<Tabs.ListContainer>
-				<Tabs.List aria-label="Options">
+				<Tabs.List
+					aria-label="Options"
+					className="*:data-[selected=true]:text-accent-foreground"
+				>
 					{Object.keys(paths).map((key) => {
 						const routeKey = key as keyof typeof paths;
 						const href = paths[routeKey].getHref();
@@ -43,7 +46,7 @@ export const NavigationTabs = () => {
 							<Tabs.Tab key={key} id={href}>
 								<Icon className="size-5 mr-2" />
 								{formatTabLabel(href)}
-								<Tabs.Indicator />
+								<Tabs.Indicator className="bg-accent" />
 							</Tabs.Tab>
 						);
 					})}

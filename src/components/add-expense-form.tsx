@@ -42,7 +42,7 @@ export function AddExpenseForm({ onAddExpense }: AddExpenseFormProps) {
 	});
 
 	return (
-		<Card className="gap-0">
+		<Card className="gap-0 border border-muted/25">
 			<Card.Header>
 				<Card.Title className="flex flex-row gap-2">Add Expense</Card.Title>
 				<Card.Description>

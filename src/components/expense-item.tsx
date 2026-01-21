@@ -13,13 +13,13 @@ export function ExpenseItem({ expense, onDelete }: ExpenseItemProps) {
 	const Icon = category?.icon;
 
 	return (
-		<Card className="bg-accent/10">
+		<Card className="border border-muted/25">
 			<Card.Content className="flex items-center flex-row justify-between">
 				<div className="flex items-center gap-3">
 					{Icon && <Icon className="w-5 h-5" />}
 					<div className="flex flex-col">
 						<div className="flex items-center gap-2">
-							<Chip variant="primary" color="accent" size="md">
+							<Chip variant="soft" color="warning" size="md">
 								{category?.name || "Unknown"}
 							</Chip>
 							<span className="text-sm text-muted">
