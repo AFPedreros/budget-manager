@@ -3,10 +3,10 @@ import { formatCurrency, formatDate, getCategoryById } from "@/utils";
 import type { Expense } from "@/types";
 import { Trash } from "./icons/trash";
 
-interface ExpenseItemProps {
+type ExpenseItemProps = {
 	expense: Expense;
 	onDelete: () => void;
-}
+};
 
 export function ExpenseItem({ expense, onDelete }: ExpenseItemProps) {
 	const category = getCategoryById(expense.categoryId);

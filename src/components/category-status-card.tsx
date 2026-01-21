@@ -2,9 +2,9 @@ import { Card } from "@heroui/react";
 import { BUDGET_CATEGORIES } from "@/config/budget";
 import { formatCurrency, getInitialBudgets } from "@/utils";
 
-interface CategoryStatusCardProps {
+type CategoryStatusCardProps = {
 	expenses?: Record<string, number>;
-}
+};
 
 export function CategoryStatusCard({ expenses = {} }: CategoryStatusCardProps) {
 	const budgets = getInitialBudgets();

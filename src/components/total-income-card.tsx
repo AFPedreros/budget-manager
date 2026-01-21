@@ -2,10 +2,10 @@ import { Save } from "@/components/icons/save";
 import { Button, Card } from "@heroui/react";
 import { formatCurrency } from "@/utils";
 
-interface TotalIncomeCardProps {
+type TotalIncomeCardProps = {
 	totalIncome: number;
 	onSave?: () => void;
-}
+};
 
 export function TotalIncomeCard({ totalIncome, onSave }: TotalIncomeCardProps) {
 	return (

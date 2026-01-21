@@ -1,10 +1,10 @@
 import { Card, Label, Slider } from "@heroui/react";
 import { formatCurrency } from "@/utils";
 
-interface BudgetAllocationCardProps {
+type BudgetAllocationCardProps = {
 	totalAllocated: number;
 	totalIncome: number;
-}
+};
 
 export function BudgetAllocationCard({
 	totalAllocated,

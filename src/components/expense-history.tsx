@@ -2,10 +2,10 @@ import { Card } from "@heroui/react";
 import { ExpenseItem } from "./expense-item";
 import type { Expense } from "@/types";
 
-interface ExpenseHistoryProps {
+type ExpenseHistoryProps = {
 	expenses: Expense[];
 	onDeleteExpense: (id: string) => void;
-}
+};
 
 export function ExpenseHistory({
 	expenses,

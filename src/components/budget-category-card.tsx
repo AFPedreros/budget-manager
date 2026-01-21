@@ -5,16 +5,12 @@ import { Card, InputGroup, Label, TextField } from "@heroui/react";
 import { BUDGET_STORAGE_KEY } from "@/config/budget";
 import type { BudgetCategory } from "@/types";
 
-interface CategoryBudget {
-	amount: number;
-}
-
-interface BudgetCategoryCardProps {
+type BudgetCategoryCardProps = {
 	category: BudgetCategory;
 	totalIncome: number;
 	totalAllocated: number;
 	onBudgetChange?: (categoryId: string, amount: number) => void;
-}
+};
 
 export function BudgetCategoryCard({
 	category,
@@ -25,7 +21,7 @@ export function BudgetCategoryCard({
 	const storageKey = `${BUDGET_STORAGE_KEY}-${category.id}`;
 	const Icon = category.icon;
 
-	const [storedBudget, setStoredBudget] = useLocalStorage<CategoryBudget>(
+	const [storedBudget, setStoredBudget] = useLocalStorage<{ amount: number }>(
 		storageKey,
 		{ amount: 0 },
 	);

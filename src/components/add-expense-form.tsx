@@ -16,9 +16,9 @@ import {
 import { BUDGET_CATEGORIES } from "@/config/budget";
 import type { Expense } from "@/types";
 
-interface AddExpenseFormProps {
+type AddExpenseFormProps = {
 	onAddExpense: (expense: Expense) => void;
-}
+};
 
 export function AddExpenseForm({ onAddExpense }: AddExpenseFormProps) {
 	const form = useForm({
