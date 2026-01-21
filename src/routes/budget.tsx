@@ -21,12 +21,12 @@ function Budget() {
 				[categoryId]: amount,
 			}));
 		},
-		[]
+		[],
 	);
 
 	const totalAllocated = Object.values(budgets).reduce(
 		(sum, amount) => sum + amount,
-		0
+		0,
 	);
 
 	return (
@@ -43,6 +43,7 @@ function Budget() {
 						category={category}
 						totalIncome={totalIncome}
 						totalAllocated={totalAllocated}
+						currentBudget={budgets[category.id] || 0}
 						onBudgetChange={handleBudgetChange}
 					/>
 				))}

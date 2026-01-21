@@ -13,7 +13,7 @@ export function BudgetAllocationCard({
 	const isOverBudget = totalAllocated > totalIncome;
 
 	return (
-		<Card>
+		<Card className="border border-muted">
 			<Card.Header>
 				<Card.Title>Budget Allocation</Card.Title>
 				<Card.Description>

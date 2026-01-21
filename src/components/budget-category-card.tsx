@@ -9,6 +9,7 @@ type BudgetCategoryCardProps = {
 	category: BudgetCategory;
 	totalIncome: number;
 	totalAllocated: number;
+	currentBudget: number;
 	onBudgetChange?: (categoryId: string, amount: number) => void;
 };
 
@@ -16,10 +17,12 @@ export function BudgetCategoryCard({
 	category,
 	totalIncome,
 	totalAllocated,
+	currentBudget,
 	onBudgetChange,
 }: BudgetCategoryCardProps) {
 	const storageKey = `${BUDGET_STORAGE_KEY}-${category.id}`;
 	const Icon = category.icon;
+	const percentage = totalIncome > 0 ? (currentBudget / totalIncome) * 100 : 0;
 
 	const [storedBudget, setStoredBudget] = useLocalStorage<{ amount: number }>(
 		storageKey,
@@ -39,15 +42,17 @@ export function BudgetCategoryCard({
 	const handleBlur = () => {
 		const currentAmount = form.getFieldValue("amount");
 		setStoredBudget({ amount: currentAmount });
-		onBudgetChange?.(category.id, currentAmount);
 	};
 
-	const currentCategoryBudget = storedBudget.amount;
-	const otherAllocations = totalAllocated - currentCategoryBudget;
+	const handleChange = (value: number) => {
+		onBudgetChange?.(category.id, value);
+	};
+
+	const otherAllocations = totalAllocated - currentBudget;
 	const remainingBudget = totalIncome - otherAllocations;
 
 	return (
-		<Card className="gap-0">
+		<Card className="gap-0 border border-muted">
 			<Card.Header>
 				<Card.Title className="flex flex-row gap-2">
 					<Icon />
@@ -85,7 +90,11 @@ export function BudgetCategoryCard({
 							<div className="flex flex-col gap-1">
 								<TextField
 									value={String(field.state.value)}
-									onChange={(value) => field.handleChange(Number(value))}
+									onChange={(value) => {
+										const numValue = Number(value) || 0;
+										field.handleChange(numValue);
+										handleChange(numValue);
+									}}
 									onBlur={handleBlur}
 									name={`budget-${category.id}`}
 									isInvalid={field.state.meta.errors.length > 0}
@@ -111,6 +120,9 @@ export function BudgetCategoryCard({
 					</form.Field>
 				</form>
 			</Card.Content>
+			<Card.Footer className="pt-4 text-warning">
+				{percentage.toFixed(1)}% of income
+			</Card.Footer>
 		</Card>
 	);
 }
