@@ -1,4 +1,4 @@
-import { Card } from "@heroui/react";
+import { Card, cn } from "@heroui/react";
 import type { ReactNode } from "react";
 
 type ChartCardProps = {
@@ -19,7 +19,7 @@ export function ChartCard({
 	className = "h-105",
 }: ChartCardProps) {
 	return (
-		<Card className={className}>
+		<Card className={cn("border border-muted/25", className)}>
 			<Card.Header>
 				<Card.Title>{title}</Card.Title>
 				<Card.Description>{description}</Card.Description>

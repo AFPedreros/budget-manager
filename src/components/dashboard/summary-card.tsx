@@ -1,4 +1,4 @@
-import { Card } from "@heroui/react";
+import { Card, cn } from "@heroui/react";
 import { formatCurrency } from "@/utils";
 
 type SummaryCardVariant = "default" | "success" | "warning" | "danger";
@@ -12,7 +12,7 @@ type SummaryCardProps = {
 };
 
 const variantStyles: Record<SummaryCardVariant, string> = {
-	default: "",
+	default: "border border-muted/25",
 	success: "bg-success/10 text-success",
 	warning: "bg-warning/10 text-warning",
 	danger: "bg-danger/10 text-danger",
@@ -26,7 +26,7 @@ export function SummaryCard({
 	variant = "default",
 }: SummaryCardProps) {
 	return (
-		<Card className={`gap-0 ${variantStyles[variant]}`}>
+		<Card className={cn("gap-0", variantStyles[variant])}>
 			<Card.Header>
 				<Card.Title>{title}</Card.Title>
 				<Card.Description className="sr-only">{description}</Card.Description>
