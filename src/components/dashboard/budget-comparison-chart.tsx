@@ -43,13 +43,7 @@ export const BudgetComparisonChart = React.forwardRef<
 		].filter((v) => v !== 0 || maxValue > 0);
 
 		return (
-			<Card
-				ref={ref}
-				className={cn(
-					"border border-transparent dark:border-default-100",
-					className,
-				)}
-			>
+			<Card ref={ref} className={cn("border border-muted/25", className)}>
 				<Card.Header className="flex flex-col items-start gap-1 px-4 pt-4 pb-0">
 					<Card.Title className="text-small font-medium text-default-500">
 						{title}
@@ -142,9 +136,6 @@ export const BudgetComparisonChart = React.forwardRef<
 												category === "budget"
 													? "var(--warning)"
 													: "color-mix(in oklab, var(--muted) 25%, transparent)"
-												// cn({
-												// 	"var(--warning)": category === "budget",
-												// })
 											}
 											radius={[12, 12, 0, 0]}
 											stackId="stack"

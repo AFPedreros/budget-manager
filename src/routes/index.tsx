@@ -1,16 +1,15 @@
 import { useMemo } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import {
 	SummaryCard,
 	ChartCard,
 	BudgetComparisonChart,
+	PieChartWithLegend,
 } from "@/components/dashboard";
 import {
 	getTotalIncome,
 	getInitialBudgets,
 	getExpensesByCategory,
-	formatCurrency,
 } from "@/utils";
 import { BUDGET_CATEGORIES } from "@/config/budget";
 
@@ -18,49 +17,39 @@ export const Route = createFileRoute("/")({
 	component: Index,
 });
 
-const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042", "#8884D8"];
+const sumValues = (obj: Record<string, number>) =>
+	Object.values(obj).reduce((sum, amount) => sum + amount, 0);
+
+const buildPieData = (
+	categories: typeof BUDGET_CATEGORIES,
+	data: Record<string, number>,
+) =>
+	categories
+		.filter((cat) => data[cat.id] > 0)
+		.map((cat) => ({ name: cat.name, value: data[cat.id] }));
 
 function Index() {
 	const totalIncome = getTotalIncome();
 	const budgets = getInitialBudgets();
 	const expensesByCategory = getExpensesByCategory();
 
-	const budgetAllocated = useMemo(
-		() => Object.values(budgets).reduce((sum, amount) => sum + amount, 0),
-		[budgets],
-	);
-
+	const budgetAllocated = useMemo(() => sumValues(budgets), [budgets]);
 	const totalSpent = useMemo(
-		() =>
-			Object.values(expensesByCategory).reduce(
-				(sum, amount) => sum + amount,
-				0,
-			),
+		() => sumValues(expensesByCategory),
 		[expensesByCategory],
 	);
-
 	const remaining = totalIncome - totalSpent;
 
 	const hasBudgetData = budgetAllocated > 0;
 	const hasExpenseData = totalSpent > 0;
 
 	const budgetPieData = useMemo(
-		() =>
-			BUDGET_CATEGORIES.filter((cat) => budgets[cat.id] > 0).map((cat) => ({
-				name: cat.name,
-				value: budgets[cat.id],
-			})),
+		() => buildPieData(BUDGET_CATEGORIES, budgets),
 		[budgets],
 	);
 
 	const expensePieData = useMemo(
-		() =>
-			BUDGET_CATEGORIES.filter((cat) => expensesByCategory[cat.id] > 0).map(
-				(cat) => ({
-					name: cat.name,
-					value: expensesByCategory[cat.id],
-				}),
-			),
+		() => buildPieData(BUDGET_CATEGORIES, expensesByCategory),
 		[expensesByCategory],
 	);
 
@@ -122,32 +111,7 @@ function Index() {
 					emptyMessage="Set up your budget to see allocation chart"
 					hasData={hasBudgetData}
 				>
-					<ResponsiveContainer width="100%" height={300}>
-						<PieChart>
-							<Pie
-								data={budgetPieData}
-								cx="50%"
-								cy="50%"
-								labelLine={false}
-								label={({ name, percent }) =>
-									`${name} ${((percent ?? 0) * 100).toFixed(0)}%`
-								}
-								outerRadius={100}
-								fill="#8884d8"
-								dataKey="value"
-							>
-								{budgetPieData.map((_, index) => (
-									<Cell
-										key={`cell-${index}`}
-										fill={COLORS[index % COLORS.length]}
-									/>
-								))}
-							</Pie>
-							<Tooltip
-								formatter={(value) => `${formatCurrency(value as number)} COP`}
-							/>
-						</PieChart>
-					</ResponsiveContainer>
+					<PieChartWithLegend data={budgetPieData} color="success" />
 				</ChartCard>
 
 				<ChartCard
@@ -156,32 +120,7 @@ function Index() {
 					emptyMessage="Add expenses to see spending charts"
 					hasData={hasExpenseData}
 				>
-					<ResponsiveContainer width="100%" height={300}>
-						<PieChart>
-							<Pie
-								data={expensePieData}
-								cx="50%"
-								cy="50%"
-								labelLine={false}
-								label={({ name, percent }) =>
-									`${name} ${((percent ?? 0) * 100).toFixed(0)}%`
-								}
-								outerRadius={100}
-								fill="#8884d8"
-								dataKey="value"
-							>
-								{expensePieData.map((_, index) => (
-									<Cell
-										key={`cell-${index}`}
-										fill={COLORS[index % COLORS.length]}
-									/>
-								))}
-							</Pie>
-							<Tooltip
-								formatter={(value) => `${formatCurrency(value as number)} COP`}
-							/>
-						</PieChart>
-					</ResponsiveContainer>
+					<PieChartWithLegend data={expensePieData} color="accent" />
 				</ChartCard>
 			</div>
 
