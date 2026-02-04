@@ -3,10 +3,10 @@ import { useLocalStorage } from "usehooks-ts";
 import { DollarLinear } from "@/components/icons/dollar-linear";
 import { Card, InputGroup, Label, TextField } from "@heroui/react";
 import { BUDGET_STORAGE_KEY } from "@/config/budget";
-import type { BudgetCategory } from "@/types";
+import type { Category } from "@/types";
 
 type BudgetCategoryCardProps = {
-	category: BudgetCategory;
+	category: Category;
 	totalIncome: number;
 	totalAllocated: number;
 	currentBudget: number;
@@ -55,7 +55,7 @@ export function BudgetCategoryCard({
 		<Card className="gap-0 border border-muted/25">
 			<Card.Header>
 				<Card.Title className="flex flex-row gap-2">
-					<Icon />
+					{Icon && <Icon />}
 					{category.name}
 				</Card.Title>
 				<Card.Description className="sr-only">

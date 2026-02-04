@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { BUDGET_CATEGORIES } from "@/config/budget";
+import { CATEGORIES } from "@/config/categories";
 import { BudgetAllocationCard } from "@/components/budget-allocation-card";
 import { BudgetCategoryCard } from "@/components/budget-category-card";
 import { getTotalIncome, getInitialBudgets } from "@/utils";
@@ -37,7 +37,7 @@ function Budget() {
 			/>
 
 			<div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-				{BUDGET_CATEGORIES.map((category) => (
+				{CATEGORIES.map((category) => (
 					<BudgetCategoryCard
 						key={category.id}
 						category={category}

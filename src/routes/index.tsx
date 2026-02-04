@@ -11,7 +11,7 @@ import {
 	getInitialBudgets,
 	getExpensesByCategory,
 } from "@/utils";
-import { BUDGET_CATEGORIES } from "@/config/budget";
+import { CATEGORIES } from "@/config/categories";
 
 export const Route = createFileRoute("/")({
 	component: Index,
@@ -21,7 +21,7 @@ const sumValues = (obj: Record<string, number>) =>
 	Object.values(obj).reduce((sum, amount) => sum + amount, 0);
 
 const buildPieData = (
-	categories: typeof BUDGET_CATEGORIES,
+	categories: typeof CATEGORIES,
 	data: Record<string, number>,
 ) =>
 	categories
@@ -44,18 +44,18 @@ function Index() {
 	const hasExpenseData = totalSpent > 0;
 
 	const budgetPieData = useMemo(
-		() => buildPieData(BUDGET_CATEGORIES, budgets),
+		() => buildPieData(CATEGORIES, budgets),
 		[budgets],
 	);
 
 	const expensePieData = useMemo(
-		() => buildPieData(BUDGET_CATEGORIES, expensesByCategory),
+		() => buildPieData(CATEGORIES, expensesByCategory),
 		[expensesByCategory],
 	);
 
 	const comparisonData = useMemo(
 		() =>
-			BUDGET_CATEGORIES.map((cat) => ({
+			CATEGORIES.map((cat) => ({
 				name: cat.name,
 				budget: budgets[cat.id] || 0,
 				actual: -(expensesByCategory[cat.id] || 0),

@@ -13,7 +13,7 @@ import {
 	Select,
 	TextField,
 } from "@heroui/react";
-import { BUDGET_CATEGORIES } from "@/config/budget";
+import { CATEGORIES } from "@/config/categories";
 import type { Expense } from "@/types";
 
 type AddExpenseFormProps = {
@@ -84,7 +84,7 @@ export function AddExpenseForm({ onAddExpense }: AddExpenseFormProps) {
 								</Select.Trigger>
 								<Select.Popover>
 									<ListBox>
-										{BUDGET_CATEGORIES.map((category) => {
+										{CATEGORIES.map((category) => {
 											const Icon = category.icon;
 											return (
 												<ListBox.Item
@@ -93,7 +93,7 @@ export function AddExpenseForm({ onAddExpense }: AddExpenseFormProps) {
 													textValue={category.name}
 												>
 													<div className="flex items-center gap-2">
-														<Icon className="w-4 h-4" />
+														{Icon && <Icon className="w-4 h-4" />}
 														{category.name}
 													</div>
 													<ListBox.ItemIndicator />

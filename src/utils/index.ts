@@ -1,6 +1,6 @@
 import { INCOME_STORAGE_KEY } from "@/config/income";
 import { BUDGET_STORAGE_KEY } from "@/config/budget";
-import { BUDGET_CATEGORIES } from "@/config/budget";
+import { CATEGORIES } from "@/config/categories";
 import { EXPENSES_STORAGE_KEY } from "@/config/expenses";
 import type { Expense } from "@/types";
 import { PERSONS } from "@/config/persons";
@@ -34,7 +34,7 @@ export function getTotalIncome(): number {
 
 export function getInitialBudgets(): Record<string, number> {
 	const budgets: Record<string, number> = {};
-	for (const category of BUDGET_CATEGORIES) {
+	for (const category of CATEGORIES) {
 		const storageKey = `${BUDGET_STORAGE_KEY}-${category.id}`;
 		const stored = localStorage.getItem(storageKey);
 		if (stored) {
@@ -99,5 +99,5 @@ export function formatDate(dateString: string): string {
 }
 
 export function getCategoryById(categoryId: string) {
-	return BUDGET_CATEGORIES.find((cat) => cat.id === categoryId);
+	return CATEGORIES.find((cat) => cat.id === categoryId);
 }

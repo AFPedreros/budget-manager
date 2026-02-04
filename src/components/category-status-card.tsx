@@ -1,5 +1,5 @@
 import { Card } from "@heroui/react";
-import { BUDGET_CATEGORIES } from "@/config/budget";
+import { CATEGORIES } from "@/config/categories";
 import { formatCurrency, getInitialBudgets } from "@/utils";
 
 type CategoryStatusCardProps = {
@@ -16,7 +16,7 @@ export function CategoryStatusCard({ expenses = {} }: CategoryStatusCardProps) {
 				<Card.Description>Budget vs. actual spending</Card.Description>
 			</Card.Header>
 			<Card.Content className="pt-6 space-y-3">
-				{BUDGET_CATEGORIES.map((category) => {
+				{CATEGORIES.map((category) => {
 					const Icon = category.icon;
 					const spent = expenses[category.id] || 0;
 					const budget = budgets[category.id] || 0;
@@ -27,7 +27,7 @@ export function CategoryStatusCard({ expenses = {} }: CategoryStatusCardProps) {
 							className="flex items-center justify-between"
 						>
 							<div className="flex items-center gap-2">
-								<Icon />
+								{Icon && <Icon />}
 								<span>{category.name}</span>
 							</div>
 							<span className="text-muted">
