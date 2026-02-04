@@ -3,7 +3,7 @@ import { useLocalStorage } from "usehooks-ts";
 import { DollarLinear } from "@/components/icons/dollar-linear";
 import { User } from "@/components/icons/user";
 import { Card, Description, InputGroup, Label, TextField } from "@heroui/react";
-import { INCOME_STORAGE_KEY } from "@/config/income";
+import { STORAGE_KEYS } from "@/config/storage-keys";
 
 type PersonIncomeCardProps = {
 	personIndex: number;
@@ -16,7 +16,7 @@ export function PersonIncomeCard({
 	personName,
 	onIncomeChange,
 }: PersonIncomeCardProps) {
-	const storageKey = `${INCOME_STORAGE_KEY}-person-${personIndex}`;
+	const storageKey = `${STORAGE_KEYS.INCOME}-person-${personIndex}`;
 
 	const [storedIncome, setStoredIncome] = useLocalStorage<{ salary: number }>(
 		storageKey,

@@ -11,9 +11,12 @@ import { Card } from "@/components/icons/card";
 import { Scooter } from "@/components/icons/scooter";
 import { Wineglass } from "@/components/icons/wineglass";
 
-export const CATEGORIES_STORAGE_KEY = "budget-manager-categories";
-
 export const CATEGORIES: Category[] = [
+	{
+		id: "savings",
+		name: "Savings",
+		icon: Safe,
+	},
 	{
 		id: "housing",
 		name: "Housing",
@@ -33,11 +36,6 @@ export const CATEGORIES: Category[] = [
 		id: "utilities",
 		name: "Utilities",
 		icon: Lightbulb,
-	},
-	{
-		id: "savings",
-		name: "Savings",
-		icon: Safe,
 	},
 	{
 		id: "cats",

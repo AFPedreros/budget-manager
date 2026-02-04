@@ -2,7 +2,7 @@ import { useForm } from "@tanstack/react-form";
 import { useLocalStorage } from "usehooks-ts";
 import { DollarLinear } from "@/components/icons/dollar-linear";
 import { Card, InputGroup, Label, TextField } from "@heroui/react";
-import { BUDGET_STORAGE_KEY } from "@/config/budget";
+import { STORAGE_KEYS } from "@/config/storage-keys";
 import type { Category } from "@/types";
 
 type BudgetCategoryCardProps = {
@@ -20,7 +20,7 @@ export function BudgetCategoryCard({
 	currentBudget,
 	onBudgetChange,
 }: BudgetCategoryCardProps) {
-	const storageKey = `${BUDGET_STORAGE_KEY}-${category.id}`;
+	const storageKey = `${STORAGE_KEYS.BUDGET}-${category.id}`;
 	const Icon = category.icon;
 	const percentage = totalIncome > 0 ? (currentBudget / totalIncome) * 100 : 0;
 

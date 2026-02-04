@@ -1,7 +1,5 @@
-import { INCOME_STORAGE_KEY } from "@/config/income";
-import { BUDGET_STORAGE_KEY } from "@/config/budget";
+import { STORAGE_KEYS } from "@/config/storage-keys";
 import { CATEGORIES } from "@/config/categories";
-import { EXPENSES_STORAGE_KEY } from "@/config/expenses";
 import type { Expense } from "@/types";
 import { PERSONS } from "@/config/persons";
 
@@ -14,7 +12,7 @@ export function formatTabLabel(href: string) {
 
 export function getInitialIncomes(): number[] {
 	return Array.from({ length: PERSONS.length }, (_, index) => {
-		const storageKey = `${INCOME_STORAGE_KEY}-person-${index}`;
+		const storageKey = `${STORAGE_KEYS.INCOME}-person-${index}`;
 		const stored = localStorage.getItem(storageKey);
 		if (stored) {
 			try {
@@ -35,7 +33,7 @@ export function getTotalIncome(): number {
 export function getInitialBudgets(): Record<string, number> {
 	const budgets: Record<string, number> = {};
 	for (const category of CATEGORIES) {
-		const storageKey = `${BUDGET_STORAGE_KEY}-${category.id}`;
+		const storageKey = `${STORAGE_KEYS.BUDGET}-${category.id}`;
 		const stored = localStorage.getItem(storageKey);
 		if (stored) {
 			try {
@@ -59,7 +57,7 @@ export function formatCurrency(value: number) {
 }
 
 export function getExpenses(): Expense[] {
-	const stored = localStorage.getItem(EXPENSES_STORAGE_KEY);
+	const stored = localStorage.getItem(STORAGE_KEYS.EXPENSES);
 	if (stored) {
 		try {
 			return JSON.parse(stored);
@@ -71,7 +69,7 @@ export function getExpenses(): Expense[] {
 }
 
 export function saveExpenses(expenses: Expense[]): void {
-	localStorage.setItem(EXPENSES_STORAGE_KEY, JSON.stringify(expenses));
+	localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expenses));
 }
 
 export function getExpensesByCategory(): Record<string, number> {
