@@ -111,7 +111,7 @@ function Index() {
 					emptyMessage="Set up your budget to see allocation chart"
 					hasData={hasBudgetData}
 				>
-					<PieChartWithLegend data={budgetPieData} color="success" />
+					<PieChartWithLegend data={budgetPieData} />
 				</ChartCard>
 
 				<ChartCard
@@ -120,7 +120,7 @@ function Index() {
 					emptyMessage="Add expenses to see spending charts"
 					hasData={hasExpenseData}
 				>
-					<PieChartWithLegend data={expensePieData} color="accent" />
+					<PieChartWithLegend data={expensePieData} />
 				</ChartCard>
 			</div>
 

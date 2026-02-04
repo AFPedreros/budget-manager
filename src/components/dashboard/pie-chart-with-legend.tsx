@@ -1,5 +1,6 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import { formatCurrency } from "@/utils";
+import { CATEGORIES } from "@/config/categories";
 
 type PieChartData = {
 	name: string;
@@ -8,14 +9,16 @@ type PieChartData = {
 
 type PieChartWithLegendProps = {
 	data: PieChartData[];
-	color: string;
 };
 
-const getOpacity = (index: number, total: number) => {
-	return Math.max(0.3, 1 - index * (0.7 / Math.max(total - 1, 1)));
+const getCategoryColor = (name: string): string => {
+	const category = CATEGORIES.find(
+		(cat) => cat.name.toLowerCase() === name.toLowerCase(),
+	);
+	return category?.color ?? "#6b7280";
 };
 
-export function PieChartWithLegend({ data, color }: PieChartWithLegendProps) {
+export function PieChartWithLegend({ data }: PieChartWithLegendProps) {
 	return (
 		<div className="flex h-full w-full flex-wrap items-center justify-center gap-x-2 lg:flex-nowrap">
 			<ResponsiveContainer
@@ -30,9 +33,6 @@ export function PieChartWithLegend({ data, color }: PieChartWithLegendProps) {
 					<Tooltip
 						cursor={false}
 						content={({ payload }) => {
-							const dataIndex = data.findIndex(
-								(d) => d.name === payload?.[0]?.name,
-							);
 							return (
 								<div className="rounded-medium bg-background text-tiny shadow-small flex h-auto flex-col gap-y-1 p-2">
 									{payload?.map((p, idx) => (
@@ -43,8 +43,7 @@ export function PieChartWithLegend({ data, color }: PieChartWithLegendProps) {
 											<div
 												className="h-2 w-2 flex-none rounded-full"
 												style={{
-													backgroundColor: `var(--${color})`,
-													opacity: getOpacity(dataIndex, data.length),
+													backgroundColor: getCategoryColor(p.name as string),
 												}}
 											/>
 											<div className="text-default-700 flex w-full items-center justify-between gap-x-2 pr-1 text-xs">
@@ -72,28 +71,23 @@ export function PieChartWithLegend({ data, color }: PieChartWithLegendProps) {
 						dataKey="value"
 						nameKey="name"
 					>
-						{data.map((_, index) => (
-							<Cell
-								key={`cell-${index}`}
-								fill={`var(--${color})`}
-								fillOpacity={getOpacity(index, data.length)}
-							/>
+						{data.map((item, index) => (
+							<Cell key={`cell-${index}`} fill={getCategoryColor(item.name)} />
 						))}
 					</Pie>
 				</PieChart>
 			</ResponsiveContainer>
 
-			<div className="text-tiny text-default-500 flex w-full flex-col justify-center gap-3 p-4 lg:p-0">
+			<div className="text-tiny text-default-500 grid w-full max-h-50 grid-cols-2 gap-2 overflow-y-auto p-4 lg:max-h-55 lg:grid-cols-1 lg:gap-3 lg:p-0">
 				{data.map((item, index) => (
 					<div key={index} className="flex items-center gap-2">
 						<span
-							className="h-2 w-2 rounded-full"
+							className="h-2 w-2 shrink-0 rounded-full"
 							style={{
-								backgroundColor: `var(--${color})`,
-								opacity: getOpacity(index, data.length),
+								backgroundColor: getCategoryColor(item.name),
 							}}
 						/>
-						<span className="capitalize">{item.name}</span>
+						<span className="capitalize truncate">{item.name}</span>
 					</div>
 				))}
 			</div>
