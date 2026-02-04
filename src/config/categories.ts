@@ -4,6 +4,12 @@ import { GasStation } from "@/components/icons/gas-station";
 import { Lightbulb } from "@/components/icons/lightbulb";
 import { Safe } from "@/components/icons/safe";
 import type { Category } from "@/types";
+import { User } from "@/components/icons/user";
+import { Cat } from "@/components/icons/cat";
+import { Health } from "@/components/icons/health";
+import { Card } from "@/components/icons/card";
+import { Scooter } from "@/components/icons/scooter";
+import { Wineglass } from "@/components/icons/wineglass";
 
 export const CATEGORIES_STORAGE_KEY = "budget-manager-categories";
 
@@ -36,29 +42,36 @@ export const CATEGORIES: Category[] = [
 	{
 		id: "cats",
 		name: "Cats",
+		icon: Cat,
 	},
 	{
 		id: "healthcare",
 		name: "Healthcare",
+		icon: Health,
 	},
 	{
 		id: "debt",
 		name: "Debt",
+		icon: Card,
 	},
 	{
 		id: "delivery",
 		name: "Delivery",
+		icon: Scooter,
 	},
 	{
 		id: "felipe",
 		name: "Felipe",
+		icon: User,
 	},
 	{
 		id: "laura",
 		name: "Laura",
+		icon: User,
 	},
 	{
 		id: "fun",
 		name: "Fun",
+		icon: Wineglass,
 	},
 ];
