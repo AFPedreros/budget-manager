@@ -7,11 +7,13 @@ import { INCOME_STORAGE_KEY } from "@/config/income";
 
 type PersonIncomeCardProps = {
 	personIndex: number;
+	personName: string;
 	onIncomeChange?: (personIndex: number, salary: number) => void;
 };
 
 export function PersonIncomeCard({
 	personIndex,
+	personName,
 	onIncomeChange,
 }: PersonIncomeCardProps) {
 	const storageKey = `${INCOME_STORAGE_KEY}-person-${personIndex}`;
@@ -41,10 +43,10 @@ export function PersonIncomeCard({
 		<Card className="gap-0 border border-muted/25">
 			<Card.Header>
 				<Card.Title className="flex flex-row gap-2">
-					<User className="text-accent" /> Person {personIndex + 1}
+					<User className="text-accent" /> {personName}
 				</Card.Title>
 				<Card.Description className="sr-only">
-					Monthly salary or income for person {personIndex + 1}
+					Monthly salary or income for {personName}
 				</Card.Description>
 			</Card.Header>
 			<Card.Content className="pt-6">

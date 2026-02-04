@@ -1,8 +1,9 @@
-import { INCOME_STORAGE_KEY, PERSONS_COUNT } from "@/config/income";
+import { INCOME_STORAGE_KEY } from "@/config/income";
 import { BUDGET_STORAGE_KEY } from "@/config/budget";
 import { BUDGET_CATEGORIES } from "@/config/budget";
 import { EXPENSES_STORAGE_KEY } from "@/config/expenses";
 import type { Expense } from "@/types";
+import { PERSONS } from "@/config/persons";
 
 export function formatTabLabel(href: string) {
 	if (href === "/") return "Dashboard";
@@ -12,7 +13,7 @@ export function formatTabLabel(href: string) {
 }
 
 export function getInitialIncomes(): number[] {
-	return Array.from({ length: PERSONS_COUNT }, (_, index) => {
+	return Array.from({ length: PERSONS.length }, (_, index) => {
 		const storageKey = `${INCOME_STORAGE_KEY}-person-${index}`;
 		const stored = localStorage.getItem(storageKey);
 		if (stored) {
